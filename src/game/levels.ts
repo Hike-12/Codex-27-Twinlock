@@ -4,7 +4,7 @@ export const levels: readonly Level[] = [
   {
     id: "first-steps",
     name: "First Steps",
-    brief: "Reach both exits at the same time.",
+    brief: "Get both twins onto their flags together.",
     left: {
       start: [0, 0],
       exit: [6, 6],
@@ -50,7 +50,7 @@ export const levels: readonly Level[] = [
   {
     id: "offset",
     name: "Offset",
-    brief: "Use a wall to hold one twin in place.",
+    brief: "Park one twin against a wall while the other moves.",
     left: {
       start: [0, 6],
       exit: [6, 0],
@@ -136,7 +136,7 @@ export const levels: readonly Level[] = [
   {
     id: "exchange",
     name: "The Exchange",
-    brief: "Each plate toggles its matching gate.",
+    brief: "Match each plate to the gate with its number.",
     left: {
       start: [0, 6],
       exit: [6, 0],
@@ -222,7 +222,7 @@ export const levels: readonly Level[] = [
   {
     id: "counterflow",
     name: "Counterflow",
-    brief: "Use a wall to guide both twins to the right.",
+    brief: "Use the walls to steer both twins right.",
     mirrored: true,
     left: {
       start: [0, 0],
@@ -266,7 +266,7 @@ export const levels: readonly Level[] = [
   {
     id: "thin-ice",
     name: "Thin Ice",
-    brief: "Step on ice to slide to the next wall.",
+    brief: "Ice takes you all the way to the next wall.",
     left: {
       start: [0, 6],
       exit: [6, 0],
@@ -362,7 +362,7 @@ export const levels: readonly Level[] = [
   {
     id: "split-signal",
     name: "Split Signal",
-    brief: "Use mirrored moves to reach both plates.",
+    brief: "Try the right twin’s plate first.",
     mirrored: true,
     left: {
       start: [1, 6],
@@ -407,7 +407,7 @@ export const levels: readonly Level[] = [
   {
     id: "twinlock",
     name: "Twinlock",
-    brief: "Use ice and mirrored moves to reach both plates.",
+    brief: "The left twin can slide past plate 1. Approach it from below.",
     mirrored: true,
     left: {
       start: [0, 6],

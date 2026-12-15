@@ -3,11 +3,11 @@
 }
 
 :root {
-  --ink: #202327;
-  --ink-muted: #b6bcc1;
-  --paper: #f6f3eb;
+  --ink: #1b1c1a;
+  --ink-muted: #c4c4b8;
+  --paper: #f8f4e8;
   --paper-muted: #62625e;
-  --orange: #ff6939;
+  --orange: #ff672e;
   --rust: #b53a16;
   --rule: #86867c50;
   --line: #d9d6cd;
@@ -18,7 +18,7 @@
   --gutter: clamp(24px, 4vw, 80px);
   --bar: clamp(76px, 9.5svh, 96px);
   --board: min(39vw, max(290px, 100svh - 258px), 760px);
-  font-family: "Space Grotesk Variable", system-ui, sans-serif;
+  font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
   font-synthesis: none;
   color: var(--ink);
   background: var(--paper);
@@ -236,13 +236,11 @@ kbd {
   -webkit-user-select: none;
 }
 .chamber {
-  --wall: #34373a;
-  --rim: #515457;
-  --depth: #131619;
-  --floor: #ede9df;
-  --grid: #d6d2c8;
-  --dot: #c7c2b7;
-  --marker: #e95422;
+  --wall: #292a25;
+  --depth: #100f0c;
+  --floor: #ece8da;
+  --dot: #c6c1b1;
+  --marker: #ea5017;
   --ice: #cee5ec;
   --ice-mark: #91bfcc;
   display: grid;
@@ -250,12 +248,10 @@ kbd {
   min-width: 0;
 }
 .chamber--left {
-  --wall: #f0ede4;
-  --rim: #fffdf7;
-  --depth: #aaa99f;
-  --floor: #282c30;
-  --grid: #3e4348;
-  --dot: #52575a;
+  --wall: #f2efdf;
+  --depth: #a8a697;
+  --floor: #242622;
+  --dot: #4e514a;
   --marker: var(--orange);
   --ice: #294752;
   --ice-mark: #4b7b8c;
@@ -340,33 +336,26 @@ kbd {
 .maze-floor {
   fill: var(--floor);
 }
-.grid-line {
-  fill: none;
-  stroke: var(--grid);
-  stroke-width: 2;
-}
 .grid-dot {
   fill: var(--dot);
 }
 .walls {
   fill: none;
   stroke: var(--wall);
-  stroke-width: 11px;
-  stroke-linecap: square;
+  stroke-width: 12px;
+  stroke-linecap: round;
   stroke-linejoin: round;
-}
-.walls-shadow {
-  stroke: #0002;
-  stroke-width: 13px;
 }
 .walls-depth {
   stroke: var(--depth);
 }
-.walls-rim {
-  stroke: var(--rim);
-}
 .player[data-moving="true"] {
   transition: transform 90ms ease-out;
+}
+.shackle {
+  stroke: var(--orange);
+  stroke-width: 8;
+  fill: none;
 }
 .twin-face {
   fill: var(--orange);
@@ -375,35 +364,41 @@ kbd {
   fill: #0003;
 }
 .twin-depth {
-  fill: #c53d15;
+  fill: #b33611;
 }
 .twin-rim {
-  stroke: #ff956c;
+  stroke: #ffab78;
   stroke-width: 2;
+  stroke-linecap: round;
   fill: none;
 }
-.twin-eyes {
-  stroke: #262425;
-  stroke-width: 5.5;
+.eyes {
+  fill: #fffef6;
+}
+.pupil {
+  fill: var(--ink);
+}
+.happy-eyes {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
   stroke-linecap: round;
 }
 .exit-mark {
   color: var(--marker, var(--rust));
-}
-.exit-mark rect {
   fill: currentColor;
-  opacity: 0.1;
 }
-.exit-frame {
+.flag-pole {
   fill: none;
   stroke: currentColor;
-  stroke-width: 4;
+  stroke-width: 5;
+  stroke-linecap: round;
 }
-.exit-checks {
-  fill: currentColor;
+.checks {
+  fill: var(--floor, var(--paper));
 }
 [data-arrived="true"] .exit-mark {
-  transform: scale(1.22);
+  visibility: hidden;
 }
 .trail circle {
   fill: var(--marker);

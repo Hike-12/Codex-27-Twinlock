@@ -105,34 +105,33 @@ export function Help({ panel }: { panel: PanelRef }) {
         <div className="instructions">
           <p>
             <Icon name="link" />
-            Move both twins with the arrow keys, WASD, or a swipe. A wall stops
-            only the twin that hits it.
+            Swipe or use the arrow keys or WASD. Both twins move together until
+            a wall stops one of them.
           </p>
           <p>
             <svg aria-hidden="true" viewBox="-30 -30 60 60">
               <ExitMark />
             </svg>
-            Get both twins onto the checkered exits at once. A twin can move off
-            its exit.
+            Both twins need to be on their flags at once. A twin can still move
+            after it reaches its flag.
           </p>
           <p>
             <span className="plate-key">1</span>Step on a plate to open the
-            matching gate in the other chamber. Step on it again to close it.
+            matching gate in the other maze. Step on it again to close it.
           </p>
           <p>
             <Icon name="mirror" />
-            When X is reversed, the right twin swaps left and right. Up and down
-            stay the same.
+            With X reversed, press left and the right twin goes right. Up and
+            down work as usual.
           </p>
           <p>
             <Icon name="ice" />
-            Enter an ice tile to slide until you hit a wall. The whole slide
-            counts as one move.
+            Step on ice and you’ll slide to the next wall in one move.
           </p>
           <p>
             <Icon name="star" />
-            Par is the fewest moves needed. If both twins hit a wall, the move
-            is free.
+            Par is the fewest moves it takes to finish. If both twins hit a
+            wall, the move is free.
           </p>
         </div>
         <div className="help-keys">

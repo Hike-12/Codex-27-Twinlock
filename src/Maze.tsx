@@ -84,8 +84,7 @@ function BoardSurface({ board, side }: { board: Board; side: Side }) {
           height={tile}
           patternUnits="userSpaceOnUse"
         >
-          <path className="grid-line" d={`M0 ${tile}V0H${tile}`} />
-          <circle className="grid-dot" cx={tile / 2} cy={tile / 2} r="2.3" />
+          <circle className="grid-dot" cx={tile / 2} cy={tile / 2} r="3.4" />
         </pattern>
         <path d={walls} id={wallId} />
       </defs>
@@ -105,9 +104,7 @@ function BoardSurface({ board, side }: { board: Board; side: Side }) {
           ))}
       <rect width={width} height={height} fill={`url(#grid-${side})`} />
       <g className="walls">
-        <use href={`#${wallId}`} className="walls-shadow" y="6" />
-        <use href={`#${wallId}`} className="walls-depth" y="4" />
-        <use href={`#${wallId}`} className="walls-rim" y="-1" />
+        <use href={`#${wallId}`} className="walls-depth" y="3" />
         <use href={`#${wallId}`} />
       </g>
     </>
@@ -143,6 +140,10 @@ function Player({
   turn?: Turn;
 }) {
   const body = useRef<SVGGElement>(null);
+  const arrived = sameCell(position, level[side].exit);
+  const [dx, dy] = turn
+    ? directions[chamberDirection(level, side, turn.input)]
+    : [side === "left" ? 1 : -1, 0];
   useEffect(() => {
     if (
       !turn ||
@@ -150,8 +151,6 @@ function Player({
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     )
       return;
-    const direction = chamberDirection(level, side, turn.input);
-    const [dx, dy] = directions[direction];
     const motion = body.current?.animate(
       [
         { transform: "translate(0, 0)" },
@@ -162,7 +161,7 @@ function Player({
       { duration: 150, easing: "ease-out" },
     );
     return () => motion?.cancel();
-  }, [turn, position, side, level]);
+  }, [turn, position, side, dx, dy]);
 
   return (
     <g
@@ -173,32 +172,50 @@ function Player({
       }}
     >
       <g ref={body}>
-        <rect
-          className="twin-shadow"
-          x="-23"
-          y="-18"
-          width="46"
-          height="47"
-          rx="9"
+        <ellipse className="twin-shadow" cy="25" rx="26" ry="5" />
+        <path
+          className="shackle"
+          d={
+            arrived
+              ? "M-14-4v-14a11 11 0 0 1 21-5"
+              : "M-14-5v-9a14 14 0 0 1 28 0v9"
+          }
         />
         <rect
           className="twin-depth"
-          x="-23"
-          y="-22"
-          width="46"
-          height="47"
-          rx="9"
+          x="-24"
+          y="-10"
+          width="48"
+          height="37"
+          rx="8"
         />
         <rect
           className="twin-face"
-          x="-23"
-          y="-25"
-          width="46"
-          height="45"
-          rx="9"
+          x="-24"
+          y="-11"
+          width="48"
+          height="34"
+          rx="8"
         />
-        <path className="twin-rim" d="M-20-17q1-6 7-6h26q6 0 7 6" />
-        <path className="twin-eyes" d="M-8-7v10M8-7v10" />
+        <path className="twin-rim" d="M-21-3q0-5 6-5h12" />
+        {arrived ? (
+          <path className="happy-eyes" d="M-15 9q5-11 10 0M5 9q5-11 10 0" />
+        ) : (
+          <g className="eyes">
+            {[-9, 9].map((x) => (
+              <g key={x} transform={`translate(${x} 6)`}>
+                <ellipse rx="8.5" ry="10.5" />
+                <ellipse
+                  className="pupil"
+                  cx={dx * 3}
+                  cy={dy * 4}
+                  rx="4.5"
+                  ry="6"
+                />
+              </g>
+            ))}
+          </g>
+        )}
       </g>
     </g>
   );
@@ -207,14 +224,11 @@ function Player({
 export function ExitMark() {
   return (
     <g className="exit-mark">
-      <rect x="-25" y="-25" width="50" height="50" rx="5" />
+      <path className="flag-pole" d="M-16 22v-46M-25 23h20" />
+      <path d="M-14-24h40v30h-40z" />
       <path
-        className="exit-frame"
-        d="M-25-12v-9q0-4 4-4h9m24 0h9q4 0 4 4v9m0 24v9q0 4-4 4h-9m-24 0h-9q-4 0-4-4v-9"
-      />
-      <path
-        className="exit-checks"
-        d="M-15-15h10v10h-10zm20 0h10v10H5zM-5-5H5V5H-5zM-15 5h10v10h-10zM5 5h10v10H5z"
+        className="checks"
+        d="M-14-24h10v10h-10zm20 0h10v10H6zM-4-14H6v10H-4zm20 0h10v10H16zM-14-4h10V6h-10zM6-4h10V6H6z"
       />
     </g>
   );
