@@ -1,0 +1,187 @@
+import type { RefObject } from "react";
+import { levels } from "./game/levels";
+import { parFor } from "./game/session";
+import type { Scores } from "./game/session";
+import { Icon } from "./Icon";
+import { ExitMark } from "./Maze";
+
+type PanelRef = RefObject<HTMLDialogElement | null>;
+export const pad = (n: number) => String(n).padStart(2, "0");
+
+function Close({ label }: { label: string }) {
+  return (
+    <form method="dialog">
+      <button className="button icon-button" aria-label={label}>
+        <Icon name="close" />
+      </button>
+    </form>
+  );
+}
+
+export function Levels({
+  panel,
+  index,
+  scores,
+  select,
+}: {
+  panel: PanelRef;
+  index: number;
+  scores: Scores;
+  select: (index: number) => void;
+}) {
+  const count = Object.keys(scores).length;
+  return (
+    <dialog
+      ref={panel}
+      className="panel drawer"
+      aria-labelledby="levels-heading"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) panel.current?.close();
+      }}
+    >
+      <div className="drawer-inner">
+        <header className="panel-heading">
+          <h2 id="levels-heading">Level select</h2>
+          <Close label="Close level select" />
+        </header>
+        <p className="drawer-count">
+          {count} of {levels.length} cleared
+        </p>
+        <ol className="level-list">
+          {levels.map((level, number) => {
+            const best = scores[level.id];
+            const par = parFor(number);
+            const perfect = best === par;
+            return (
+              <li key={level.id}>
+                <button
+                  className="level-row"
+                  aria-current={number === index ? "step" : undefined}
+                  onClick={() => {
+                    panel.current?.close();
+                    select(number);
+                  }}
+                >
+                  <span className="level-number">{pad(number + 1)}</span>
+                  <span className="level-name">{level.name}</span>
+                  {best && (
+                    <span className={perfect ? "badge badge--par" : "badge"}>
+                      <Icon name={perfect ? "star" : "check"} />
+                      <span className="sr-only">
+                        {perfect ? "Cleared at par" : "Cleared"}
+                      </span>
+                      {best}
+                    </span>
+                  )}
+                  <span className="level-par">Par {par}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="star-key">
+          <Icon name="star" /> Match par to earn a star.
+        </p>
+      </div>
+    </dialog>
+  );
+}
+
+export function Help({ panel }: { panel: PanelRef }) {
+  return (
+    <dialog
+      ref={panel}
+      className="panel help"
+      aria-labelledby="help-heading"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) panel.current?.close();
+      }}
+    >
+      <div className="help-inner">
+        <header className="panel-heading">
+          <h2 id="help-heading">How to play</h2>
+          <Close label="Close instructions" />
+        </header>
+        <div className="instructions">
+          <p>
+            <Icon name="link" />
+            Move both twins with the arrow keys, WASD, or a swipe. A wall stops
+            only the twin that hits it.
+          </p>
+          <p>
+            <svg aria-hidden="true" viewBox="-30 -30 60 60">
+              <ExitMark />
+            </svg>
+            Get both twins onto the checkered exits at once. A twin can move off
+            its exit.
+          </p>
+          <p>
+            <span className="plate-key">1</span>Step on a plate to open the
+            matching gate in the other chamber. Step on it again to close it.
+          </p>
+          <p>
+            <Icon name="mirror" />
+            When X is reversed, the right twin swaps left and right. Up and down
+            stay the same.
+          </p>
+          <p>
+            <Icon name="ice" />
+            Enter an ice tile to slide until you hit a wall. The whole slide
+            counts as one move.
+          </p>
+          <p>
+            <Icon name="star" />
+            Par is the fewest moves needed. If both twins hit a wall, the move
+            is free.
+          </p>
+        </div>
+        <div className="help-keys">
+          <span>
+            <kbd>Z</kbd> or <kbd>Backspace</kbd> Undo
+          </span>
+          <span>
+            <kbd>R</kbd> Restart
+          </span>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
+export function Result({
+  index,
+  moves,
+  cleared,
+  proceed,
+}: {
+  index: number;
+  moves: number;
+  cleared: number;
+  proceed: () => void;
+}) {
+  const par = parFor(index);
+  const last = index === levels.length - 1;
+  const complete = last && cleared === levels.length;
+  return (
+    <section className="result-layer" aria-label="Level result">
+      <div className="result">
+        <div className="result-medal">
+          <Icon name={moves === par ? "star" : "check"} />
+        </div>
+        <p className="eyebrow">
+          {complete ? "All 10 levels" : `Level ${pad(index + 1)}`}
+        </p>
+        <h2>{complete ? "Campaign complete" : "Level clear"}</h2>
+        <p className="result-score">
+          {moves} moves <span>/</span> Par {par}
+        </p>
+        <button className="button primary advance" onClick={proceed} autoFocus>
+          {last ? "Level select" : "Next level"} <Icon name="right" />
+        </button>
+        <p className="advance-hint">
+          <kbd>Space</kbd> or <kbd>Enter</kbd>
+        </p>
+      </div>
+    </section>
+  );
+}
