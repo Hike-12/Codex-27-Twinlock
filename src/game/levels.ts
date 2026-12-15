@@ -4,7 +4,7 @@ export const levels: readonly Level[] = [
   {
     id: "first-steps",
     name: "First Steps",
-    brief: "Move both twins onto their exits at the same time.",
+    brief: "Reach both exits at the same time.",
     left: {
       start: [0, 0],
       exit: [6, 6],
@@ -50,7 +50,7 @@ export const levels: readonly Level[] = [
   {
     id: "offset",
     name: "Offset",
-    brief: "Pin one twin against a wall to line up the other.",
+    brief: "Use a wall to hold one twin in place.",
     left: {
       start: [0, 6],
       exit: [6, 0],
@@ -92,7 +92,7 @@ export const levels: readonly Level[] = [
   {
     id: "crosswire",
     name: "Crosswire",
-    brief: "Step on the left plate to open the gate on the right.",
+    brief: "The left plate opens the right gate.",
     left: {
       start: [0, 0],
       exit: [6, 6],
@@ -136,8 +136,7 @@ export const levels: readonly Level[] = [
   {
     id: "exchange",
     name: "The Exchange",
-    brief:
-      "Each plate toggles the gate with the same number across the divide.",
+    brief: "Each plate toggles its matching gate.",
     left: {
       start: [0, 6],
       exit: [6, 0],
@@ -181,7 +180,7 @@ export const levels: readonly Level[] = [
   {
     id: "looking-glass",
     name: "Looking Glass",
-    brief: "Left and right are reversed in the right chamber.",
+    brief: "The right twin swaps left and right.",
     mirrored: true,
     left: {
       start: [1, 6],
@@ -223,8 +222,7 @@ export const levels: readonly Level[] = [
   {
     id: "counterflow",
     name: "Counterflow",
-    brief:
-      "Both exits are on the right. Use a wall to move one twin at a time.",
+    brief: "Use a wall to guide both twins to the right.",
     mirrored: true,
     left: {
       start: [0, 0],
@@ -268,7 +266,7 @@ export const levels: readonly Level[] = [
   {
     id: "thin-ice",
     name: "Thin Ice",
-    brief: "Step onto ice to slide to the next wall in one move.",
+    brief: "Step on ice to slide to the next wall.",
     left: {
       start: [0, 6],
       exit: [6, 0],
@@ -322,7 +320,7 @@ export const levels: readonly Level[] = [
   {
     id: "cold-snap",
     name: "Cold Snap",
-    brief: "The left floor is frozen. Use the ends of walls to steer.",
+    brief: "The left twin slides on every move.",
     left: {
       start: [0, 0],
       exit: [1, 6],
@@ -364,7 +362,7 @@ export const levels: readonly Level[] = [
   {
     id: "split-signal",
     name: "Split Signal",
-    brief: "Open both gates with the right twin moving in reverse.",
+    brief: "Use mirrored moves to reach both plates.",
     mirrored: true,
     left: {
       start: [1, 6],
@@ -409,7 +407,7 @@ export const levels: readonly Level[] = [
   {
     id: "twinlock",
     name: "Twinlock",
-    brief: "Use the ice and reversed controls to open both gates.",
+    brief: "Use ice and mirrored moves to reach both plates.",
     mirrored: true,
     left: {
       start: [0, 6],

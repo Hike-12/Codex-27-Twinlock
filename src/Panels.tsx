@@ -165,18 +165,18 @@ export function Result({
   return (
     <section className="result-layer" aria-label="Level result">
       <div className="result">
-        <div className="result-medal">
+        <div className="result-medal" data-perfect={moves === par}>
           <Icon name={moves === par ? "star" : "check"} />
         </div>
         <p className="eyebrow">
-          {complete ? "All 10 levels" : `Level ${pad(index + 1)}`}
+          {complete ? `All ${levels.length} levels` : `Level ${pad(index + 1)}`}
         </p>
         <h2>{complete ? "Campaign complete" : "Level clear"}</h2>
         <p className="result-score">
           {moves} moves <span>/</span> Par {par}
         </p>
         <button className="button primary advance" onClick={proceed} autoFocus>
-          {last ? "Level select" : "Next level"} <Icon name="right" />
+          {last ? "View levels" : "Next level"} <Icon name="right" />
         </button>
         <p className="advance-hint">
           <kbd>Space</kbd> or <kbd>Enter</kbd>

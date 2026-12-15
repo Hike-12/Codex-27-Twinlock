@@ -22,10 +22,26 @@ const keys: Readonly<Record<string, Direction>> = {
 const arrows: Direction[] = ["left", "up", "down", "right"];
 
 function useSwipe(move: (input: Direction) => void) {
+  const surface = useRef<HTMLDivElement>(null);
   const start = useRef<{ x: number; y: number; id: number } | null>(null);
+  useEffect(() => {
+    const board = surface.current;
+    // A native fling can swallow the first tap after a swipe. Keep pinch zoom available.
+    function preventFling(event: TouchEvent) {
+      if (event.touches.length === 1 && event.cancelable)
+        event.preventDefault();
+    }
+    board?.addEventListener("touchmove", preventFling, { passive: false });
+    return () => board?.removeEventListener("touchmove", preventFling);
+  }, []);
+
   return {
+    ref: surface,
     onPointerDown(event: PointerEvent<HTMLDivElement>) {
-      if (!event.isPrimary || event.button !== 0) return;
+      if (!event.isPrimary || event.button !== 0) {
+        start.current = null;
+        return;
+      }
       start.current = {
         x: event.clientX,
         y: event.clientY,
@@ -94,6 +110,7 @@ export function App() {
     } else if (key === "r") {
       if (!event.repeat) dispatch({ type: "restart" });
     } else if (solved && (key === " " || key === "enter")) {
+      if (event.target instanceof HTMLButtonElement) return;
       event.preventDefault();
       if (!event.repeat) proceed();
     }

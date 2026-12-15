@@ -15,7 +15,6 @@ const paths = {
   mirror: "M12 2v3m0 5v4m0 5v3M8 7v10l-6-5zM16 7v10l6-5z",
   ice: "M12 2v20m-3-18 3 3 3-3M9 20l3-3 3 3M3 7l18 10M3 17 21 7M4 11l3-1-1-4m12 0-1 4 3 1M4 13l3 1-1 4m12 0-1-4 3-1",
   link: "M10 13a4 4 0 0 0 6 .3l4-4a4 4 0 0 0-5.7-5.7L12 6m2 5a4 4 0 0 0-6-.3l-4 4a4 4 0 0 0 5.7 5.7L12 18",
-  keyReturn: "M20 5v9H4m5-5-5 5 5 5",
 };
 export function Icon({ name }: { name: keyof typeof paths }) {
   return (
