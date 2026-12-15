@@ -145,78 +145,86 @@ export function App() {
   return (
     <>
       <header className="hud">
-        <div className="brand">
-          <img src="/twinlock.svg" width="36" height="32" alt="" />
-          TWINLOCK
-        </div>
-        <div className="level">
-          <p className="eyebrow">
-            Level {pad(index + 1)} <span>/ {levels.length}</span>
-          </p>
-          <h1>{level.name}</h1>
-        </div>
-        <dl className="scoreboard">
-          <div>
-            <dt>Moves</dt>
-            <dd data-testid="moves">{pad(moves)}</dd>
+        <div className="chapter">
+          <div className="brand">
+            <span className="sr-only">TWINLOCK</span>
+            <span className="wordmark" aria-hidden="true">
+              <span>TWINL</span>
+              <img src="/twinlock.svg" width="48" height="54" alt="" />
+              <span>CK</span>
+            </span>
           </div>
-          <div>
-            <dt>Par</dt>
-            <dd data-testid="par">{pad(parFor(index))}</dd>
+          <div className="level">
+            <p className="eyebrow">
+              Level {pad(index + 1)} <span>/ {levels.length}</span>
+            </p>
+            <h1>{level.name}</h1>
           </div>
-        </dl>
-        <div className="actions">
-          <button
-            className="button action"
-            disabled={!moves}
-            aria-keyshortcuts="Z Backspace"
-            title="Undo (Z or Backspace)"
-            onClick={() => dispatch({ type: "undo" })}
-          >
-            <Icon name="undo" />
-            <span>Undo</span> <kbd>Z</kbd>
-          </button>
-          <button
-            className="button action"
-            aria-keyshortcuts="R"
-            title="Restart (R)"
-            onClick={() => dispatch({ type: "restart" })}
-          >
-            <Icon name="restart" />
-            <span>Restart</span> <kbd>R</kbd>
-          </button>
         </div>
-        <div className="options">
-          <button
-            className="button icon-button"
-            aria-pressed={soundOn}
-            title={soundOn ? "Turn sound off" : "Turn sound on"}
-            aria-label={soundOn ? "Sound on" : "Sound off"}
-            onClick={() => {
-              setAudio(!soundOn);
-              setSoundOn(!soundOn);
-            }}
-          >
-            <Icon name={soundOn ? "sound" : "muted"} />
-          </button>
-          <button
-            className="button levels-button"
-            aria-haspopup="dialog"
-            title="Level select"
-            onClick={() => drawer.current?.showModal()}
-          >
-            <Icon name="levels" />
-            <span>Levels</span>
-          </button>
+        <div className="commands">
+          <dl className="scoreboard">
+            <div>
+              <dt>Moves</dt>
+              <dd data-testid="moves">{pad(moves)}</dd>
+            </div>
+            <div>
+              <dt>Par</dt>
+              <dd data-testid="par">{pad(parFor(index))}</dd>
+            </div>
+          </dl>
+          <div className="actions">
+            <button
+              className="button action"
+              disabled={!moves}
+              aria-label="Undo"
+              aria-keyshortcuts="Z Backspace"
+              title="Undo (Z or Backspace)"
+              onClick={() => dispatch({ type: "undo" })}
+            >
+              <Icon name="undo" />
+              <span>Undo</span> <kbd>Z</kbd>
+            </button>
+            <button
+              className="button action"
+              aria-label="Restart"
+              aria-keyshortcuts="R"
+              title="Restart (R)"
+              onClick={() => dispatch({ type: "restart" })}
+            >
+              <Icon name="restart" />
+              <span>Restart</span> <kbd>R</kbd>
+            </button>
+          </div>
+          <div className="options">
+            <button
+              className="button icon-button"
+              aria-pressed={soundOn}
+              title={soundOn ? "Turn sound off" : "Turn sound on"}
+              aria-label={soundOn ? "Sound on" : "Sound off"}
+              onClick={() => {
+                setAudio(!soundOn);
+                setSoundOn(!soundOn);
+              }}
+            >
+              <Icon name={soundOn ? "sound" : "muted"} />
+            </button>
+            <button
+              className="button levels-button"
+              aria-label="Levels"
+              aria-haspopup="dialog"
+              title="Level select"
+              onClick={() => drawer.current?.showModal()}
+            >
+              <Icon name="levels" />
+              <span>Levels</span>
+            </button>
+          </div>
         </div>
       </header>
 
       <main className="stage">
         <div className="chambers" {...swipe}>
           <Maze side="left" level={level} history={history} turn={turn} />
-          <div className="coupling" aria-hidden="true">
-            <Icon name={level.mirrored ? "mirror" : "link"} />
-          </div>
           <Maze side="right" level={level} history={history} turn={turn} />
         </div>
         <span className="sr-only" role="status">
@@ -250,7 +258,7 @@ export function App() {
           <span className="key-hint">
             or <strong>WASD</strong> to move
           </span>
-          <span className="touch-hint">Tap or swipe</span>
+          <span className="touch-hint">Or swipe either maze</span>
         </div>
         <div className="guidance">
           <p>{level.brief}</p>

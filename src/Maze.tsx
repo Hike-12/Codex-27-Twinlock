@@ -172,51 +172,67 @@ function Player({
       }}
     >
       <g ref={body}>
-        <ellipse className="twin-shadow" cy="25" rx="26" ry="5" />
-        <path
-          className="shackle"
-          d={
-            arrived
-              ? "M-14-4v-14a11 11 0 0 1 21-5"
-              : "M-14-5v-9a14 14 0 0 1 28 0v9"
-          }
-        />
-        <rect
-          className="twin-depth"
-          x="-24"
-          y="-10"
-          width="48"
-          height="37"
-          rx="8"
-        />
-        <rect
-          className="twin-face"
-          x="-24"
-          y="-11"
-          width="48"
-          height="34"
-          rx="8"
-        />
-        <path className="twin-rim" d="M-21-3q0-5 6-5h12" />
-        {arrived ? (
-          <path className="happy-eyes" d="M-15 9q5-11 10 0M5 9q5-11 10 0" />
-        ) : (
-          <g className="eyes">
-            {[-9, 9].map((x) => (
-              <g key={x} transform={`translate(${x} 6)`}>
-                <ellipse rx="8.5" ry="10.5" />
-                <ellipse
-                  className="pupil"
-                  cx={dx * 3}
-                  cy={dy * 4}
-                  rx="4.5"
-                  ry="6"
-                />
-              </g>
-            ))}
-          </g>
-        )}
+        <Twin arrived={arrived} dx={dx} dy={dy} />
       </g>
+    </g>
+  );
+}
+
+export function Twin({
+  arrived,
+  dx = 0,
+  dy = 0,
+}: {
+  arrived: boolean;
+  dx?: number;
+  dy?: number;
+}) {
+  return (
+    <g transform="translate(0 1)">
+      <ellipse className="twin-shadow" cy="25" rx="26" ry="5" />
+      <path
+        className="shackle"
+        d={
+          arrived
+            ? "M-14-4v-12a11 11 0 0 1 21-5"
+            : "M-14-5v-6a14 14 0 0 1 28 0v6"
+        }
+      />
+      <rect
+        className="twin-depth"
+        x="-24"
+        y="-10"
+        width="48"
+        height="37"
+        rx="8"
+      />
+      <rect
+        className="twin-face"
+        x="-24"
+        y="-11"
+        width="48"
+        height="34"
+        rx="8"
+      />
+      <path className="twin-rim" d="M-21-3q0-5 6-5h12" />
+      {arrived ? (
+        <path className="happy-eyes" d="M-15 9q5-11 10 0M5 9q5-11 10 0" />
+      ) : (
+        <g className="eyes">
+          {[-9, 9].map((x) => (
+            <g key={x} transform={`translate(${x} 6)`}>
+              <ellipse rx="8.5" ry="10.5" />
+              <ellipse
+                className="pupil"
+                cx={dx * 3}
+                cy={dy * 4}
+                rx="4.5"
+                ry="6"
+              />
+            </g>
+          ))}
+        </g>
+      )}
     </g>
   );
 }
@@ -256,10 +272,7 @@ export function Maze({
     <section className={`chamber chamber--${side}`} aria-label={title}>
       <div className="board">
         <div className="chamber-heading">
-          <h2>
-            <span className="split-mark" aria-hidden="true" />
-            {title}
-          </h2>
+          <h2>{title}</h2>
           <div className="chamber-flags">
             {mirrored && (
               <span>

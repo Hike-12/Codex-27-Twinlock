@@ -3,7 +3,7 @@ import { levels } from "./game/levels";
 import { parFor } from "./game/session";
 import type { Scores } from "./game/session";
 import { Icon } from "./Icon";
-import { ExitMark } from "./Maze";
+import { ExitMark, Twin } from "./Maze";
 
 type PanelRef = RefObject<HTMLDialogElement | null>;
 export const pad = (n: number) => String(n).padStart(2, "0");
@@ -105,15 +105,15 @@ export function Help({ panel }: { panel: PanelRef }) {
         <div className="instructions">
           <p>
             <Icon name="link" />
-            Swipe or use the arrow keys or WASD. Both twins move together until
-            a wall stops one of them.
+            Swipe or use the arrow keys or WASD to move both twins. A wall stops
+            only the twin that hits it.
           </p>
           <p>
             <svg aria-hidden="true" viewBox="-30 -30 60 60">
               <ExitMark />
             </svg>
-            Both twins need to be on their flags at once. A twin can still move
-            after it reaches its flag.
+            Get both twins onto their flags at once. The first twin can still
+            move off its flag.
           </p>
           <p>
             <span className="plate-key">1</span>Step on a plate to open the
@@ -126,7 +126,7 @@ export function Help({ panel }: { panel: PanelRef }) {
           </p>
           <p>
             <Icon name="ice" />
-            Step on ice and you’ll slide to the next wall in one move.
+            Ice slides you to the next wall in one move.
           </p>
           <p>
             <Icon name="star" />
@@ -164,13 +164,27 @@ export function Result({
   return (
     <section className="result-layer" aria-label="Level result">
       <div className="result">
-        <div className="result-medal" data-perfect={moves === par}>
-          <Icon name={moves === par ? "star" : "check"} />
-        </div>
+        <svg className="finish" viewBox="-88 -54 176 92" aria-hidden="true">
+          <g transform="translate(-36 4) rotate(-12)">
+            <Twin arrived />
+          </g>
+          <g transform="translate(36 4) scale(-1 1) rotate(-12)">
+            <Twin arrived />
+          </g>
+          <g transform="translate(-16 -54) scale(1.33)">
+            <Icon name={moves === par ? "star" : "check"} />
+          </g>
+        </svg>
         <p className="eyebrow">
           {complete ? `All ${levels.length} levels` : `Level ${pad(index + 1)}`}
         </p>
-        <h2>{complete ? "Campaign complete" : "Level clear"}</h2>
+        <h2>
+          {complete
+            ? "Campaign complete"
+            : moves === par
+              ? "Right on par"
+              : "Level clear"}
+        </h2>
         <p className="result-score">
           {moves} moves <span>/</span> Par {par}
         </p>

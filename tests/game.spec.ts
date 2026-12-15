@@ -155,6 +155,25 @@ test("clearing over par earns a check and replaying at par upgrades the score", 
   await expect(row.getByText("Cleared at par")).toBeVisible();
 });
 
+test("a lone twin unlocks on its flag and undo restores the flag", async ({
+  page,
+}) => {
+  await selectLevel(page, 2);
+  const right = page.getByRole("region", { name: "Right Chamber" });
+  const flag = right.locator(".exit-mark");
+  for (const input of "dwwwddddssdwww") await page.keyboard.press(input);
+  await expect(flag).toBeVisible();
+  await page.keyboard.press("w");
+  await expect(flag).toBeHidden();
+  await expect(right.getByText("On exit")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Level result" })).toHaveCount(
+    0,
+  );
+  await page.keyboard.press("z");
+  await expect(flag).toBeVisible();
+  await expect(right.getByText("On exit")).toHaveCount(0);
+});
+
 test("the opposite gate toggles on entry and undo and restart restore its state", async ({
   page,
 }) => {
@@ -293,6 +312,7 @@ test("both chambers and controls fit small phones, landscape, tablet and desktop
   for (const [width, height] of [
     [320, 568],
     [390, 844],
+    [500, 750],
     [568, 320],
     [667, 375],
     [740, 410],
@@ -300,6 +320,7 @@ test("both chambers and controls fit small phones, landscape, tablet and desktop
     [844, 390],
     [1024, 768],
     [1280, 720],
+    [1366, 768],
     [1440, 900],
   ]) {
     await page.setViewportSize({ width, height });

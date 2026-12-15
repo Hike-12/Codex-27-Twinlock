@@ -407,7 +407,7 @@ export const levels: readonly Level[] = [
   {
     id: "twinlock",
     name: "Twinlock",
-    brief: "The left twin can slide past plate 1. Approach it from below.",
+    brief: "Approach plate 1 from below.",
     mirrored: true,
     left: {
       start: [0, 6],

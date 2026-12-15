@@ -1,3 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 36" fill="#ff6738">
-  <path d="M0 0h24v12h-6V6H6v24h6V12h6v24H0zM40 36H22V18h6v12h6V6h-6V0h12z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 54" fill="#ff672e">
+  <path d="M6 22v-4a18 18 0 1 1 36 0v4h-8v-4a10 10 0 1 0-20 0v4Z"/>
+  <rect y="18" width="48" height="36" rx="8"/>
+  <g fill="#fffef6">
+    <ellipse cx="15" cy="36" rx="8.5" ry="11"/>
+    <ellipse cx="33" cy="36" rx="8.5" ry="11"/>
+  </g>
+  <g fill="#1b1c1a">
+    <ellipse cx="18" cy="36" rx="4.5" ry="6"/>
+    <ellipse cx="36" cy="36" rx="4.5" ry="6"/>
+  </g>
 </svg>
