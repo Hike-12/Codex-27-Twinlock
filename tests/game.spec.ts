@@ -29,12 +29,12 @@ test.afterEach(({ page }) => {
   expect(errors.get(page)).toEqual([]);
 });
 
-function button(page: Page, name: string) {
+function button(page: Page, name: string | RegExp) {
   return page.getByRole("button", { name, exact: true });
 }
 
 async function selectLevel(page: Page, number: number) {
-  await button(page, "Level select").click();
+  await button(page, "Levels").click();
   const name = levels[number - 1].name;
   await page
     .getByRole("dialog")
@@ -73,7 +73,7 @@ test("a wall stops one twin, double blocks are free and both undo shortcuts rest
   page,
 }) => {
   await expectTurn(page, "A1", "A1", 0);
-  await expect(button(page, "Undo")).toBeDisabled();
+  await expect(button(page, /^Undo/)).toBeDisabled();
   await page.keyboard.press("ArrowUp");
   await expectTurn(page, "A1", "A1", 0);
   await expect(page.getByRole("status")).toContainText("Both twins blocked");
@@ -94,9 +94,9 @@ test("a wall stops one twin, double blocks are free and both undo shortcuts rest
 
   await button(page, "Move down").click();
   await button(page, "Move down").click();
-  await button(page, "Undo").click();
+  await button(page, /^Undo/).click();
   await expectTurn(page, "A2", "A2", 1);
-  await button(page, "Restart").click();
+  await button(page, /^Restart/).click();
   await expectTurn(page, "A1", "A1", 0);
   await expect(page.locator(".trail circle")).toHaveCount(0);
 });
@@ -127,7 +127,7 @@ test("all ten BFS routes clear at par and Enter and Space advance one level", as
   await expect(page.getByText("10 of 10 cleared")).toBeVisible();
   await expect(page.getByText("Cleared at par")).toHaveCount(10);
   await page.reload();
-  await button(page, "Level select").click();
+  await button(page, "Levels").click();
   await expect(page.getByText("10 of 10 cleared")).toBeVisible();
   await expect(page.getByText("Cleared at par")).toHaveCount(10);
 });
@@ -141,7 +141,7 @@ test("clearing over par earns a check and replaying at par upgrades the score", 
   const par = await solveLevel(page, 0);
   await expect(page.getByTestId("moves")).toHaveText(String(par + 2));
   await button(page, "Next level").click();
-  await button(page, "Level select").click();
+  await button(page, "Levels").click();
   const row = page
     .getByRole("dialog")
     .getByRole("button")
@@ -151,7 +151,7 @@ test("clearing over par earns a check and replaying at par upgrades the score", 
   await solveLevel(page, 0);
   await page.keyboard.press("z");
   await expect(page.locator(".result")).toHaveCount(0);
-  await button(page, "Level select").click();
+  await button(page, "Levels").click();
   await expect(row.getByText("Cleared at par")).toBeVisible();
 });
 
@@ -230,7 +230,7 @@ test("real swipes on either board and touch buttons move one step per gesture", 
   await expectTurn(page, "B2", "A2", 2);
   await button(page, "Move left").tap();
   await expectTurn(page, "A2", "A2", 3);
-  await button(page, "Undo").tap();
+  await button(page, /^Undo/).tap();
   await expectTurn(page, "B2", "A2", 2);
 });
 
@@ -271,7 +271,7 @@ test("sound uses Web Audio, mutes immediately and remembers the toggle", async (
 test("dialogs block gameplay and return focus to their trigger", async ({
   page,
 }) => {
-  for (const name of ["How to play", "Level select"]) {
+  for (const name of ["How to play", "Levels"]) {
     const trigger = button(page, name);
     await trigger.focus();
     await page.keyboard.press("Enter");

@@ -40,10 +40,10 @@ export function Levels({
       }}
     >
       <div className="drawer-inner">
-        <header className="panel-heading">
+        <div className="panel-heading">
           <h2 id="levels-heading">Level select</h2>
           <Close label="Close level select" />
-        </header>
+        </div>
         <p className="drawer-count">
           {count} of {levels.length} cleared
         </p>
@@ -98,10 +98,10 @@ export function Help({ panel }: { panel: PanelRef }) {
       }}
     >
       <div className="help-inner">
-        <header className="panel-heading">
+        <div className="panel-heading">
           <h2 id="help-heading">How to play</h2>
           <Close label="Close instructions" />
-        </header>
+        </div>
         <div className="instructions">
           <p>
             <Icon name="link" />
@@ -175,7 +175,12 @@ export function Result({
         <p className="result-score">
           {moves} moves <span>/</span> Par {par}
         </p>
-        <button className="button primary advance" onClick={proceed} autoFocus>
+        <button
+          className="button primary advance"
+          aria-keyshortcuts="Enter Space"
+          onClick={proceed}
+          autoFocus
+        >
           {last ? "View levels" : "Next level"} <Icon name="right" />
         </button>
         <p className="advance-hint">

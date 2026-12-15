@@ -169,23 +169,21 @@ export function App() {
           <button
             className="button action"
             disabled={!moves}
-            aria-label="Undo"
+            aria-keyshortcuts="Z Backspace"
             title="Undo (Z or Backspace)"
             onClick={() => dispatch({ type: "undo" })}
           >
             <Icon name="undo" />
-            <span>Undo</span>
-            <kbd>Z</kbd>
+            <span>Undo</span> <kbd>Z</kbd>
           </button>
           <button
             className="button action"
-            aria-label="Restart"
+            aria-keyshortcuts="R"
             title="Restart (R)"
             onClick={() => dispatch({ type: "restart" })}
           >
             <Icon name="restart" />
-            <span>Restart</span>
-            <kbd>R</kbd>
+            <span>Restart</span> <kbd>R</kbd>
           </button>
         </div>
         <div className="options">
@@ -204,7 +202,7 @@ export function App() {
           <button
             className="button levels-button"
             aria-haspopup="dialog"
-            aria-label="Level select"
+            title="Level select"
             onClick={() => drawer.current?.showModal()}
           >
             <Icon name="levels" />
